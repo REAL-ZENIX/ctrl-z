@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Press Start: The Past, Present, and Future of Gaming</title>
+<meta name="claude:search" content="Retro pixel-art website for the CTRL-Z student presentation on the history, health effects, online multiplayer, 3D graphics and future of video games. Features a playable Pong game against an AI that gets harder each round. Blue sky, clouds and brick-ground platformer look.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap">
+<style>
+:root{--sky1:#3d9bff;--sky2:#8fd0ff;--navy:#101b4a;--navy2:#1c2d78;--gold:#ffc619;--red:#e8453c;--green:#3fae49;--brick:#c9482a;--paper:#fff;--ink:#101b4a;--mute:#4a5688;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sky1:#17408a;--sky2:#2b69b8;--paper:#16225a;--ink:#f3f0dc;--mute:#b9c6f2}}
+:root[data-theme="dark"]{--sky1:#17408a;--sky2:#2b69b8;--paper:#16225a;--ink:#f3f0dc;--mute:#b9c6f2}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 56px)}
+body{margin:0;background:linear-gradient(var(--sky1),var(--sky2) 60%,var(--sky1));color:var(--ink);font-family:'VT323','Courier New',monospace;font-size:21px;line-height:1.35}
+h1,h2,h3,.px{font-family:'Press Start 2P','Courier New',monospace;font-weight:400}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--navy);border-bottom:4px solid var(--gold);display:flex;gap:2px;overflow-x:auto;padding:0 8px}
+nav a{font:9px 'Press Start 2P',monospace;color:#fff;text-decoration:none;padding:14px 10px;white-space:nowrap}
+nav a:hover,nav a.play{color:var(--gold)}
+.hero{position:relative;text-align:center;padding:70px 16px 150px;overflow:hidden}
+.cloud{position:absolute;width:80px;height:24px;background:#fff;box-shadow:24px -14px 0 #fff,48px -4px 0 #fff,-14px 8px 0 #fff;animation:drift 50s linear infinite}
+@keyframes drift{from{transform:translateX(-160px)}to{transform:translateX(115vw)}}
+.hero h1{position:relative;color:#fff;font-size:clamp(18px,5vw,38px);line-height:1.6;margin:0 0 14px;text-shadow:4px 4px 0 var(--navy)}
+.hero p{position:relative;color:#fff;font-size:26px;margin:0 0 26px;text-shadow:2px 2px 0 var(--navy)}
+.btn{position:relative;display:inline-block;background:var(--gold);color:#111;border:4px solid #111;box-shadow:6px 6px 0 #111;padding:14px 26px;font:18px 'Press Start 2P',monospace;text-decoration:none;cursor:pointer}
+.btn:active{transform:translate(4px,4px);box-shadow:2px 2px 0 #111}
+.ground{position:absolute;left:0;right:0;bottom:0;height:56px;border-top:16px solid var(--green);background:repeating-linear-gradient(90deg,var(--brick) 0 38px,#8e3119 38px 40px)}
+.wrap{max-width:980px;margin:0 auto;padding:56px 18px}
+.lvl{display:inline-block;background:var(--navy);color:var(--gold);font:10px 'Press Start 2P',monospace;padding:6px 10px;margin-bottom:10px}
+h2{font-size:clamp(14px,3.2vw,22px);line-height:1.6;color:#fff;text-shadow:3px 3px 0 var(--navy);margin:0 0 8px}
+.lead{font-size:25px;color:#fff;text-shadow:2px 2px 0 var(--navy);margin:0 0 26px;max-width:680px}
+.panel{background:var(--paper);color:var(--ink);border:4px solid var(--navy);box-shadow:6px 6px 0 var(--navy);padding:18px}
+.panel h3{font-size:11px;line-height:1.6;margin:0 0 8px;color:var(--red)}
+.panel p{margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+/* timeline */
+.tl{position:relative;display:grid;gap:18px;padding-left:34px}
+.tl:before{content:"";position:absolute;left:10px;top:6px;bottom:6px;width:6px;background:var(--navy)}
+.tl .panel{position:relative}
+.tl .panel:before{content:"";position:absolute;left:-34px;top:20px;width:20px;height:20px;background:var(--gold);border:4px solid var(--navy)}
+.yr{display:inline-block;background:var(--gold);color:#111;font:11px 'Press Start 2P',monospace;padding:4px 8px;margin-bottom:8px}
+/* health */
+.chain{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:22px}
+.chip{background:var(--paper);color:var(--ink);border:3px solid var(--navy);padding:8px 12px;font:9px 'Press Start 2P',monospace}
+.chip.end{background:var(--red);color:#fff}
+.arrow{color:#fff;font:12px 'Press Start 2P',monospace;text-shadow:2px 2px 0 var(--navy)}
+.hp{height:14px;background:#222;border:3px solid var(--navy);margin-top:10px}
+.hp i{display:block;height:100%}
+.bad .hp i{background:var(--red)}.good .hp i{background:var(--green)}
+.good h3{color:#1c8a2b}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.two h4{font:11px 'Press Start 2P',monospace;color:#fff;text-shadow:2px 2px 0 var(--navy);margin:0 0 14px}
+.list{display:grid;gap:14px}
+/* 2d3d */
+.ba{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;margin-bottom:22px}
+.ba .px{color:#fff;font-size:14px;text-shadow:2px 2px 0 var(--navy)}
+.ba .panel{text-align:center}
+@media(max-width:560px){.ba{grid-template-columns:1fr}.ba .px{text-align:center}}
+/* future */
+.future{background:linear-gradient(var(--navy),var(--navy2));border-top:6px solid var(--gold);border-bottom:6px solid var(--gold)}
+.future .panel{background:#16286b;border-color:#6fa4ff;box-shadow:6px 6px 0 #060a22;color:#e8efff}
+.future .panel h3{color:var(--gold)}
+.market{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:center;margin:6px 0 30px;font:clamp(20px,6vw,42px) 'Press Start 2P',monospace;color:var(--gold);text-shadow:3px 3px 0 #060a22}
+.market small{display:block;font:9px 'Press Start 2P',monospace;color:#b9c6f2;text-align:center;margin-top:10px;text-shadow:none}
+.src{font-size:17px;color:#9fb0e6;margin-top:22px}
+/* game */
+.arcade{background:var(--navy);border:6px solid var(--gold);padding:14px;max-width:760px;margin:0 auto;box-shadow:8px 8px 0 #060a22}
+.hud{display:flex;justify-content:space-between;color:#fff;font:10px 'Press Start 2P',monospace;margin-bottom:10px}
+.hud b{color:var(--gold)}
+canvas{display:block;width:100%;height:auto;background:#05091f;border:4px solid #fff;touch-action:none;cursor:none}
+.help{color:#b9c6f2;font-size:20px;text-align:center;margin:10px 0 0}
+.team{display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
+.team .panel{flex:1 1 150px;text-align:center;font:10px/1.7 'Press Start 2P',monospace}
+.sub{text-align:center;color:#fff;font-size:24px;text-shadow:2px 2px 0 var(--navy);margin-top:26px}
+footer{background:var(--navy);border-top:6px solid var(--gold);color:#fff;text-align:center;padding:28px 16px calc(28px + env(safe-area-inset-bottom,0px));font:11px 'Press Start 2P',monospace}
+footer span{color:var(--gold)}
+@media(prefers-reduced-motion:reduce){.cloud{animation:none}}
+</style>
+</head>
+<body>
+<nav>
+<a href="#top">START</a><a href="#l1">1·BIRTH</a><a href="#l2">2·HEALTH</a><a href="#l3">3·ONLINE</a><a href="#l4">4·2D→3D</a><a href="#l5">5·FUTURE</a><a class="play" href="#game">★ PLAY</a>
+</nav>
+
+<header class="hero" id="top">
+<div class="cloud" style="top:30px"></div>
+<div class="cloud" style="top:110px;animation-duration:70s;animation-delay:-30s"></div>
+<div class="cloud" style="top:190px;animation-duration:60s;animation-delay:-50s"></div>
+<h1>THE PAST, PRESENT,<br>AND FUTURE OF GAMING</h1>
+<p>Team CTRL-Z · Group 5 · Section 10</p>
+<a class="btn" href="#l1">START</a>
+<div class="ground"></div>
+</header>
+
+<section class="wrap" id="l1">
+<span class="lvl">LEVEL 1</span>
+<h2>THE BIRTH OF VIDEO GAMES</h2>
+<p class="lead">From a science-fair experiment to the living room.</p>
+<div class="tl">
+<div class="panel"><span class="yr">1958</span><h3>TENNIS FOR TWO</h3><p>One of the very first games ever made.</p></div>
+<div class="panel"><span class="yr">1972</span><h3>PRACTICE PROJECT → LEGEND</h3><p>A simple bat-and-ball game starts the industry. Try it yourself in the arcade below.</p></div>
+<div class="panel"><span class="yr">1978</span><h3>THE LIVING ROOM CONSOLE</h3><p>It took almost two decades to get one home: no sound and minimal graphics.</p></div>
+<div class="panel"><span class="yr">80s–90s</span><h3>JUMP-MAN? WHO'S THAT?</h3><p>Arcade heroes and the console wars: NES, Game Boy and Sega Genesis. Can you still guess a game from its theme song?</p></div>
+</div>
+</section>
+
+<section class="wrap" id="l2">
+<span class="lvl">LEVEL 2</span>
+<h2>GAMING AND HEALTH</h2>
+<p class="lead">Games hook you on purpose. Knowing how is the first defense.</p>
+<div class="chain">
+<span class="chip">QUICK WINS</span><span class="arrow">▶</span><span class="chip">REWARD HYPE</span><span class="arrow">▶</span><span class="chip">LATE TRIGGER</span><span class="arrow">▶</span><span class="chip">STREAK PULL</span><span class="arrow">▶</span><span class="chip end">BURNOUT</span>
+</div>
+<div class="two">
+<div>
+<h4>▼ THE COST</h4>
+<div class="list">
+<div class="panel bad"><h3>SLEEP DEPRIVATION</h3><p>"One more game" turns into a late night.</p><div class="hp"><i style="width:30%"></i></div></div>
+<div class="panel bad"><h3>FATIGUE</h3><p>Low energy and poor focus the next day.</p><div class="hp"><i style="width:45%"></i></div></div>
+<div class="panel bad"><h3>AGGRESSION</h3><p>Frustration that spills into real life.</p><div class="hp"><i style="width:60%"></i></div></div>
+</div>
+</div>
+<div>
+<h4>▲ THE GOOD SIDE</h4>
+<div class="list">
+<div class="panel good"><h3>EYESIGHT</h3><p>Can improve with the right kind of play.</p><div class="hp"><i style="width:70%"></i></div></div>
+<div class="panel good"><h3>COGNITIVE IMPROVEMENT</h3><p>Faster thinking and better attention.</p><div class="hp"><i style="width:80%"></i></div></div>
+<div class="panel good"><h3>PROBLEM SOLVING</h3><p>Puzzles and strategy train the brain.</p><div class="hp"><i style="width:90%"></i></div></div>
+</div>
+</div>
+</div>
+<p class="sub">Play smart: schedule your time · tell others your playtime · take care of your health.</p>
+</section>
+
+<section class="wrap" id="l3">
+<span class="lvl">LEVEL 3</span>
+<h2>THE RISE OF ONLINE MULTIPLAYER</h2>
+<p class="lead">From one shared computer to the whole world.</p>
+<div class="grid">
+<div class="panel"><h3>THE START</h3><p>Early online games ran on connected research computers, including NASA's.</p></div>
+<div class="panel"><h3>THE EVOLUTION</h3><p>Players moved from a few linked machines to matches across the planet.</p></div>
+<div class="panel"><h3>ESPORTS</h3><p>Competitions and trophies made gaming a global sport.</p></div>
+</div>
+</section>
+
+<section class="wrap" id="l4">
+<span class="lvl">LEVEL 4</span>
+<h2>FROM 2D TO 3D</h2>
+<p class="lead">Flat sprites became worlds you can walk around in.</p>
+<div class="ba"><div class="panel"><h3>2D</h3><p>Side-scrolling and pixel art.</p></div><span class="px">▶</span><div class="panel"><h3>3D</h3><p>Depth, cameras and open worlds.</p></div></div>
+<div class="panel"><h3>MODERN CONSOLES · PS5 · NINTENDO SWITCH · XBOX</h3><p>Powerful processors and GPUs, SSD loading, high resolution, smooth frame rates and advanced controllers.</p></div>
+</section>
+
+<section class="future" id="l5">
+<div class="wrap">
+<span class="lvl">LEVEL 5</span>
+<h2>THE FUTURE OF GAMING</h2>
+<div class="market"><span>$300B</span><span>▶</span><span>$780B</span><small>GLOBAL MARKET 2025 → 2035</small></div>
+<div class="grid">
+<div class="panel"><h3>GRAPHICS</h3><p>Real-time photorealism with ray lighting, and AI upscaling (DLSS + FSR) from low-res to 4K / 8K.</p></div>
+<div class="panel"><h3>VR + MIXED REALITY</h3><p>Quest 3 and PSVR2: step inside the game.</p></div>
+<div class="panel"><h3>HAPTICS</h3><p>Controllers you can actually feel.</p></div>
+<div class="panel"><h3>CLOUD</h3><p>Any game on any screen.</p></div>
+</div>
+<p class="src">Sources: Epic Games (2020), Sony (2023), NextMSC (2026), BCG (2025), GDC (2026), MRFR (2026)</p>
+</div>
+</section>
+
+<section class="wrap" id="game">
+<span class="lvl">BONUS LEVEL</span>
+<h2>PONG · 1972 REMIX</h2>
+<p class="lead">Beat the computer. First to 5 wins, then it gets faster.</p>
+<div class="arcade">
+<div class="hud"><span>LEVEL <b id="lv">1</b></span><span>YOU <b id="ps">0</b> : <b id="as">0</b> CPU</span><span>BEST LVL <b id="bl">1</b></span></div>
+<canvas id="cv" width="640" height="400" aria-label="Pong game"></canvas>
+<p class="help">Move mouse / finger, or W S / ↑ ↓ · Click or tap to serve</p>
+</div>
+</section>
+
+<section class="wrap" id="team">
+<span class="lvl">PLAYERS</span>
+<h2>TEAM CTRL-Z</h2>
+<div class="team" style="margin-top:20px">
+<div class="panel">MOSTAFA GADARA</div><div class="panel">JASSER AZZAM</div><div class="panel">YASSIN MOHAMED</div><div class="panel">AHMED SHAABAN</div><div class="panel">MOHAMED ASHRAF</div>
+</div>
+<p class="sub">Presented to Dr. Mohamed El Banna &amp; Eng. Mohamed Hossam</p>
+</section>
+
+<footer>THANK YOU · <span>CTRL-Z</span></footer>
+
+<script>
+(function(){
+var cv=document.getElementById('cv'),c=cv.getContext('2d'),W=640,H=400,PW=10,PH=70;
+var $=function(i){return document.getElementById(i)};
+var level=1,bestL=1,ps=0,as=0,state='idle',keys={},ac=null,trail=[];
+try{bestL=+localStorage.getItem('pong_best')||1}catch(e){}
+$('bl').textContent=bestL;
+var pl={y:H/2-PH/2},cp={y:H/2-PH/2},ball={x:W/2,y:H/2,vx:0,vy:0};
+function beep(f,d){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();var o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=f;g.gain.value=.05;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+function serve(dir){
+  ball.x=W/2;ball.y=H/2;trail=[];
+  var sp=4.2+level*.5,a=(Math.random()-.5)*.8;
+  ball.vx=dir*sp*Math.cos(a);ball.vy=sp*Math.sin(a);
+}
+function start(){
+  if(state==='idle'){state='play';serve(Math.random()<.5?1:-1)}
+  else if(state==='over'){level=1;ps=0;as=0;state='play';serve(1);hud()}
+  else if(state==='next'){state='play';serve(1)}
+}
+function hud(){$('lv').textContent=level;$('ps').textContent=ps;$('as').textContent=as;$('bl').textContent=bestL}
+function pos(e){var r=cv.getBoundingClientRect();return (e.clientY-r.top)*(H/r.height)}
+cv.addEventListener('pointermove',function(e){pl.y=pos(e)-PH/2});
+cv.addEventListener('pointerdown',function(e){pl.y=pos(e)-PH/2;start()});
+addEventListener('keydown',function(e){
+  var k=e.key.toLowerCase();
+  if(['arrowup','arrowdown','w','s'].indexOf(k)>-1){var r=cv.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){keys[k]=1;e.preventDefault()}}
+  if((k===' '||k==='enter')&&state!=='play'){var r2=cv.getBoundingClientRect();if(r2.bottom>0&&r2.top<innerHeight){e.preventDefault();start()}}
+});
+addEventListener('keyup',function(e){delete keys[e.key.toLowerCase()]});
+function bounce(p,x,dir){
+  var rel=(ball.y-(p.y+PH/2))/(PH/2);
+  var sp=Math.min(14,Math.hypot(ball.vx,ball.vy)*1.06);
+  var a=rel*.95;
+  ball.vx=dir*sp*Math.cos(a);ball.vy=sp*Math.sin(a);ball.x=x;beep(dir>0?440:330,.06);
+}
+function point(playerWon){
+  beep(playerWon?660:150,.2);
+  if(playerWon)ps++;else as++;
+  if(ps>=5){level++;if(level>bestL){bestL=level;try{localStorage.setItem('pong_best',bestL)}catch(e){}}ps=0;as=0;state='next'}
+  else if(as>=5){state='over'}
+  else serve(playerWon?-1:1);
+  hud();
+}
+function update(){
+  if(keys.arrowup||keys.w)pl.y-=7;if(keys.arrowdown||keys.s)pl.y+=7;
+  pl.y=Math.max(0,Math.min(H-PH,pl.y));
+  if(state!=='play')return;
+  ball.x+=ball.vx;ball.y+=ball.vy;
+  trail.push({x:ball.x,y:ball.y});if(trail.length>7)trail.shift();
+  if(ball.y<5){ball.y=5;ball.vy=Math.abs(ball.vy);beep(220,.04)}
+  if(ball.y>H-5){ball.y=H-5;ball.vy=-Math.abs(ball.vy);beep(220,.04)}
+  // CPU: tracks ball with level-based speed and reaction error
+  var target=ball.vx>0?ball.y:H/2,spd=2.6+level*.7,mid=cp.y+PH/2,err=Math.sin(Date.now()/400)*(26-Math.min(level,6)*3);
+  if(Math.abs(target+err-mid)>6)cp.y+=Math.sign(target+err-mid)*spd;
+  cp.y=Math.max(0,Math.min(H-PH,cp.y));
+  if(ball.vx<0&&ball.x-5<28+PW&&ball.x>20&&ball.y>pl.y-4&&ball.y<pl.y+PH+4)bounce(pl,28+PW+5,1);
+  if(ball.vx>0&&ball.x+5>W-28-PW&&ball.x<W-20&&ball.y>cp.y-4&&ball.y<cp.y+PH+4)bounce(cp,W-28-PW-5,-1);
+  if(ball.x<-10)point(false);
+  if(ball.x>W+10)point(true);
+}
+function txt(s,x,y,sz,col){c.fillStyle=col||'#fff';c.font=sz+'px "Press Start 2P",monospace';c.textAlign='center';c.fillText(s,x,y)}
+function draw(){
+  c.fillStyle='#05091f';c.fillRect(0,0,W,H);
+  c.fillStyle='#2a3a85';for(var y=6;y<H;y+=24)c.fillRect(W/2-2,y,4,12);
+  c.fillStyle='#ffc619';c.fillRect(28,pl.y,PW,PH);
+  c.fillStyle='#e8453c';c.fillRect(W-28-PW,cp.y,PW,PH);
+  trail.forEach(function(t,i){c.fillStyle='rgba(143,208,255,'+(i/trail.length*.5)+')';c.fillRect(t.x-4,t.y-4,8,8)});
+  c.fillStyle='#fff';c.fillRect(ball.x-5,ball.y-5,10,10);
+  txt(ps,W/2-60,50,28,'#ffc619');txt(as,W/2+60,50,28,'#e8453c');
+  if(state==='idle'){txt('PRESS START',W/2,H/2-6,22);txt('CLICK OR TAP TO SERVE',W/2,H/2+28,10,'#8fd0ff')}
+  if(state==='next'){txt('LEVEL '+(level-1)+' CLEAR!',W/2,H/2-6,20,'#3fae49');txt('TAP FOR LEVEL '+level,W/2,H/2+28,10,'#8fd0ff')}
+  if(state==='over'){txt('GAME OVER',W/2,H/2-6,24,'#e8453c');txt('TAP TO RETRY',W/2,H/2+28,10,'#8fd0ff')}
+}
+function loop(){update();draw();requestAnimationFrame(loop)}
+hud();loop();
+})();
+</script>
+</body>
+</html>
